@@ -1,0 +1,7 @@
+RUN scripts/prepare_features.py --config configs/main.json --dataset cifar10
+COMPLETE study_features_cifar10.log
+RUN scripts/evaluate.py --config configs/main.json --dataset cifar10
+COMPLETE study_eval_cifar10.log
+RUN scripts/evaluate.py --config configs/main.json --dataset cifar10 --val-per-class 2 --output results/main_val2_cifar10.jsonl
+COMPLETE study_eval_val2_cifar10.log
+RUN scripts/prepare_features.py --config configs/main.json --dataset cifar100

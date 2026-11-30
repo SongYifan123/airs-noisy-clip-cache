@@ -1,0 +1,125 @@
+{
+  "data": {
+    "files": [
+      {
+        "path": "data/cifar10-train.parquet",
+        "bytes": 119705255
+      },
+      {
+        "path": "data/cifar100-train.parquet",
+        "bytes": 118518617
+      },
+      {
+        "path": "data/eurosat-train.parquet",
+        "bytes": 55255643
+      },
+      {
+        "path": "data/cifar100-test.parquet",
+        "bytes": 23772751
+      },
+      {
+        "path": "data/eurosat-test.parquet",
+        "bytes": 18410700
+      },
+      {
+        "path": "data/cifar10-test.parquet",
+        "bytes": 23940850
+      },
+      {
+        "path": "data/cifar-10-python.tar.gz",
+        "bytes": 19200000
+      },
+      {
+        "path": "data/eurosat-validation.parquet",
+        "bytes": 18412413
+      }
+    ],
+    "total_bytes": 397216229
+  },
+  "weights": {
+    "files": [
+      {
+        "path": "weights/ViT-B-32.pt",
+        "bytes": 353976522
+      }
+    ],
+    "total_bytes": 353976522
+  },
+  "features": {
+    "files": [
+      {
+        "path": "features/eurosat/done.npy",
+        "bytes": 27128
+      },
+      {
+        "path": "features/eurosat/labels.npy",
+        "bytes": 216128
+      },
+      {
+        "path": "features/eurosat/metadata.json",
+        "bytes": 2153
+      },
+      {
+        "path": "features/eurosat/vectors.npy",
+        "bytes": 55296128
+      },
+      {
+        "path": "features/eurosat/text.npy",
+        "bytes": 20608
+      },
+      {
+        "path": "features/eurosat/progress.json",
+        "bytes": 195
+      },
+      {
+        "path": "features/cifar100/done.npy",
+        "bytes": 60128
+      },
+      {
+        "path": "features/cifar100/labels.npy",
+        "bytes": 480128
+      },
+      {
+        "path": "features/cifar100/metadata.json",
+        "bytes": 5002
+      },
+      {
+        "path": "features/cifar100/vectors.npy",
+        "bytes": 122880128
+      },
+      {
+        "path": "features/cifar100/text.npy",
+        "bytes": 204928
+      },
+      {
+        "path": "features/cifar100/progress.json",
+        "bytes": 196
+      },
+      {
+        "path": "features/cifar10/done.npy",
+        "bytes": 60128
+      },
+      {
+        "path": "features/cifar10/labels.npy",
+        "bytes": 480128
+      },
+      {
+        "path": "features/cifar10/metadata.json",
+        "bytes": 1108
+      },
+      {
+        "path": "features/cifar10/vectors.npy",
+        "bytes": 122880128
+      },
+      {
+        "path": "features/cifar10/text.npy",
+        "bytes": 20608
+      },
+      {
+        "path": "features/cifar10/progress.json",
+        "bytes": 195
+      }
+    ],
+    "total_bytes": 302635145
+  }
+}

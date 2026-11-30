@@ -1,0 +1,13 @@
+# CPU-compatible versions tested with CPython 3.11 on macOS x86_64.
+torch==2.2.2
+torchvision==0.17.2
+numpy==1.26.4
+scipy==1.16.3
+scikit-learn==1.7.2
+matplotlib==3.10.7
+ftfy==6.3.1
+regex==2026.11.25
+tqdm==4.70.1
+PyYAML==6.0.4
+Pillow==13.0.0
+pyarrow==20.0.0

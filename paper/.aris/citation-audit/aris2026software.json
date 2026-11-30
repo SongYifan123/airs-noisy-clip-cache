@@ -1,0 +1,11 @@
+{
+  "key": "aris2026software",
+  "bib_entry": "@misc{aris2026software,\n title={{ARIS}: Auto-Research-In-Sleep}, author={{ARIS contributors}}, year={2026},\n howpublished={Software repository},\n url={https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep},\n note={Version 0a6382cd10d4507d9b5ae60b6884fbd6a15c8ece; accessed November 29, 2026}\n}",
+  "uses": [
+    {
+      "file": "sections/6_discussion.tex",
+      "line": 7,
+      "context": "\\paragraph{Code and research process.}\nThe executable implementation includes pinned data/checkpoint hashes, split manifests, immutable per-seed JSONL results, numerical invariants, and scripts that regenerate tables and plots. The project uses ARIS~\\citep{aris2026software} in Codex for proposal refinement, claim-driven experiment planning, execution records, and manuscript review. Proposal feedback was addressed before formal test evaluation. Internal model reviews are same-family provisional checks; they are not external acceptance decisions or course grades. A public project-code address will be added to the course submission after the repository is created under the author's account."
+    }
+  ]
+}

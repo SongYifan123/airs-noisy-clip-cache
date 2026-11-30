@@ -1,0 +1,51 @@
+\section{Results and Analysis}
+\begin{figure}[!t]
+\centering\includegraphics[width=\linewidth]{figures/mass_vs_accuracy.pdf}
+\caption{Class normalization versus global weighting: change in nominal wrong-label mass fraction against change in query accuracy (pp). Each point is a matched dataset, seed, shot count, noise type and nonzero noise level; methods independently select strength and bandwidth on validation data. Colors identify datasets.}
+\label{fig:mass_accuracy}
+\end{figure}
+\subsection{Primary paired comparison}
+The primary CIFAR-10 contrast does not establish a reliable advantage for class normalization. Averaging symmetric 20/40/60\% noise within each sixteen-shot seed gives class-minus-uniform differences of $0.34$, $0.00$, $0.93$, $0.55$, and $-0.29$ percentage points (pp). Their mean is $0.31$ pp, sample SD $0.47$ pp, and 95\% Student-$t$ interval $[-0.28,0.89]$ pp. The class-minus-global mean is $0.17$ pp with interval $[-0.36,0.69]$ pp. These intervals summarize five support/validation/noise seeds, conditional on the fixed dataset and query set. An improvement over uniform weighting could reflect reliability weighting; comparison with global weighting isolates class-mass restoration more directly. Neither primary interval excludes zero.
+
+\begin{table*}[!t]
+\centering\small\input{table_contrasts}
+\caption{Class-normalized accuracy minus each reference in pp, sixteen-shot symmetric 20/40/60\% noise. Differences are averaged within each seed before the five-seed mean, sample SD and 95\% $t$ interval. CIFAR-10 is primary; supporting intervals are unadjusted for multiple comparisons.}
+\label{tab:contrasts}
+\end{table*}
+\begin{figure*}[!t]
+\centering\includegraphics[width=\textwidth]{figures/accuracy_symmetric.pdf}
+\caption{Symmetric support-label noise: four-shot support (top) and sixteen-shot support (bottom). Lines show five-seed means; bands show sample SD. Cache methods use validation selection including zero strength. Zero-shot CLIP is fixed across seeds.}
+\label{fig:symmetric}
+\end{figure*}
+
+\subsection{Dataset and noise dependence}
+Table~\ref{tab:contrasts} and Figure~\ref{fig:symmetric} distinguish two comparisons. On CIFAR-100, class normalization exceeds uniform weighting by $0.25$ pp and global reliability by $0.78$ pp in the supporting sixteen-shot symmetric contrast. On EuroSAT these differences are $-0.12$ pp and $+2.76$ pp. Improving on global weighting therefore need not improve on the uniform cache. The EuroSAT class-minus-uniform interval, $[-1.65,1.41]$ pp, also reflects substantial seed variation.
+
+Table~\ref{tab:main} reports each symmetric-noise level at sixteen shots. The full condition matrix is supplied with the code. Figure~\ref{fig:semantic} uses fixed nearest-text-class corruption, which can concentrate wrong labels into particular observed classes. It is a synthetic stress test rather than measured human annotation noise.
+\begin{table*}[!t]
+\centering\small\setlength{\tabcolsep}{5pt}\input{table_main}
+\caption{Sixteen-shot accuracy (\%) under symmetric label noise, five-seed mean $\pm$ sample SD. Uniform is the matched Tip-Adapter implementation. Global and Class share the margin reliability. Shuffled permutes class-normalized weights within observed classes.}
+\label{tab:main}
+\end{table*}
+\begin{figure*}[!t]
+\centering\includegraphics[width=\textwidth]{figures/accuracy_semantic.pdf}
+\caption{Sixteen-shot text-neighbor corruption. Lines/bands are five-seed means/sample SDs. Zero-noise points reuse the same clean-support measurements as Figure~\ref{fig:symmetric}; they are not independent additional runs.}
+\label{fig:semantic}
+\end{figure*}
+
+\subsection{Validation labels and fallback}
+Table~\ref{tab:validation} averages the three nonzero symmetric-noise accuracies within each CIFAR-10 sixteen-shot seed. With eight clean validation examples per class, class-normalized accuracy is $89.00$\%, versus $88.69$\% for uniform and $88.83$\% for global weighting. With two validation examples, these means become $88.39$\%, $87.87$\%, and $87.66$\%. Zero-shot accuracy is $88.30$\%. The validation budget changes both the selected adapter and its advantage over zero-shot predictions.
+
+With eight validation examples, Class selects zero strength in 5 of 15 seed/noise cases; Global does so in 8 of 15. A separate positive-strength search gives accuracies of $89.33$\%, $89.07$\%, and $88.88$\% for Class, Global and Uniform. Thus the Class/Global mean ordering here is not solely a zero-shot fallback effect. Positive strength is a diagnostic, not a recommendation: it can reduce accuracy under other validation budgets.
+\begin{table*}[!t]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}\input{table_validation}
+\caption{CIFAR-10 sixteen-shot validation-budget diagnostics. Accuracy percentages: average symmetric 20/40/60\% noise within each seed, then report five-seed mean $\pm$ SD. Zero/15 counts full-grid selections of $\alpha=0$. Validation labels are additional to noisy support labels.}
+\label{tab:validation}
+\end{table*}
+
+\subsection{What nominal mass explains}
+Figure~\ref{fig:schematic} illustrates how restoring an observed class can restore wrong votes. Eq.~\ref{eq:identity} reconciles the normalized erroneous-mass difference with the reliability/error covariance. Figure~\ref{fig:mass_accuracy} compares that difference with query accuracy. Each point uses the same support/noise condition, but each method independently selects strength and bandwidth. This is a descriptive comparison, not a causal accuracy theorem: nominal mass omits query affinity, zero-shot logits and the argmax decision.
+
+
+
+The shuffled control preserves class totals and weight distributions while changing the assignment to individual images. It tests a different aspect of the cache from restoring totals. Its results are retained in the full comparison, rather than assuming that equal class mass determines retrieved votes. Across datasets, the evidence supports evaluating normalization as a design choice; it does not support universal superiority.

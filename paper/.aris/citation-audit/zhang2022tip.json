@@ -1,0 +1,21 @@
+{
+  "key": "zhang2022tip",
+  "bib_entry": "@inproceedings{zhang2022tip,\n title={Tip-Adapter: Training-Free Adaption of CLIP for Few-Shot Classification},\n author={Zhang, Renrui and Zhang, Wei and Fang, Rongyao and Gao, Peng and Li, Kunchang and Dai, Jifeng and Qiao, Yu and Li, Hongsheng},\n booktitle={European Conference on Computer Vision}, year={2022},\n url={https://www.ecva.net/papers/eccv_2022/papers_ECCV/html/154_ECCV_2022_paper.php}\n}",
+  "uses": [
+    {
+      "file": "sections/1_introduction.tex",
+      "line": 4,
+      "context": "Tip-Adapter~\\citep{zhang2022tip} adapts frozen CLIP~\\citep{radford2021clip} with a key--value cache. Image embeddings serve as keys and support labels as values. Retrieved votes are added to the zero-shot logits without optimizing the backbone. This makes controlled experiments possible on a CPU: the encoder runs once per required image, while cache variants reuse exactly the same representations. Confidence-weighted caches are also established, including the adaptive cache formation in NtUA~\\citep{ali2024ntua}. Our focus is therefore narrower than introducing reliability weighting."
+    },
+    {
+      "file": "sections/2_related_work.tex",
+      "line": 5,
+      "context": "Tip-Adapter constructs a nonparametric cache and combines its retrieved label votes with CLIP logits~\\citep{zhang2022tip}. Its training-free form keeps support features fixed, while Tip-Adapter-F further optimizes the cache keys. We retain the training-free inference equation and change the weights of its label votes. This leaves the representation, retrieved affinities, and number of support entries shared across the compared systems. Our deterministic, single-crop cache differs from the augmented cache construction in the original code; the experiment isolates weighting under that common implementation."
+    },
+    {
+      "file": "sections/3_method.tex",
+      "line": 14,
+      "context": "For query $x$, define the zero-shot logits $z_c(x)=100 f(x)^\\top t_c$ and retrieval kernel\n\\begin{equation}\n k_i(x)=\\exp[-\\beta(1-f(x)^\\top f_i)].\n\\end{equation}\nThe weighted Tip-Adapter logits are\n\\begin{equation}\n h_c(x)=z_c(x)+\\alpha\\sum_{i=1}^N k_i(x)w_i\\mathbf{1}[\\tilde y_i=c].\n \\label{eq:prediction}\n\\end{equation}\nUniform weights recover the original inference equation~\\citep{zhang2022tip}. Only $\\alpha$ and $\\beta$ are selected on validation data; the representation remains fixed."
+    }
+  ]
+}

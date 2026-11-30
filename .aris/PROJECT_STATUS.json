@@ -1,0 +1,26 @@
+{
+  "date": "2026-11-29",
+  "approved_topic": "noisy-support CLIP/Tip-Adapter class-mass study",
+  "constraints": "local CPU; no paid APIs; English CVPR2026 max8body pages",
+  "formal_cifar10": "complete 350rows",
+  "formal_cifar10_val2": "complete 350rows",
+  "formal_cifar100": "feature extraction running",
+  "formal_eurosat": "queued in scripts/run_study.py",
+  "runner_log": "logs/study_runner.log",
+  "paper": "English draft compiled; Times font encoding correction compiling; complete formal result sections pending",
+  "github": "suggested plugin not confirmed installed/connected; user will provide account later",
+  "main_result_cifar10": {
+    "class_vs_uniform_pp": 0.3053333333,
+    "ci95": [
+      -0.2837675756,
+      0.8944342422
+    ],
+    "class_vs_global_pp": 0.1653333333,
+    "ci95_vs_global": [
+      -0.361009518,
+      0.6916761846
+    ]
+  },
+  "author": "Yifan Song; School of Artificial Intelligence; Beijing University of Posts and Telecommunications",
+  "private_course_metadata": "student ID/class are in paper/main.tex; code release excludes manuscript"
+}

@@ -1,0 +1,21 @@
+{
+  "frozen_at": "2026-11-29T21:02:16.020783+08:00",
+  "phase": "before formal evaluation",
+  "primary_contrast": "CIFAR10 16shot nonzero symmetric noise, mean paired seed-level difference; compare class vs uniform and global",
+  "sha256": {
+    "configs/main.json": "f6d2bcf7a9d1802cc36875ce5a7e7a2749a16a91cf2b71f08908f49ebc23e1ad",
+    "configs/pilot.json": "bb51fdf66bfa5fc16862130478b9656d021e182e77e64be480c39b008309b87c",
+    "configs/data-lock.json": "d243fda0a6b76ef42378d890c1195b99f13b5c7fb2e721e5aad16650b9a0cf0e",
+    "src/reliable_cache/methods.py": "ed6c7e3ee830382a1bf2623ee7f32704e8d74ac3638e6845c9602c5c91c9d1a4",
+    "src/reliable_cache/data.py": "a664668b9e1e0ed697f779c30db02ed1f4b9f955d7562b5cab9438f0151d89f6",
+    "scripts/evaluate.py": "df26255f1f6f793f369fcc2e08496c3cdefd1f9f2f2dc0aa0fd5ffb4a934fb24"
+  },
+  "extensions_admitted": [
+    "cifar100",
+    "eurosat"
+  ],
+  "gate_basis": "20.58 real images/sec; all planned datasets well below2CPUh each,4CPUh total,3GiB new disk",
+  "numerical_fix_before_formal_evaluation": "Use float32 tiny denominator floor to preserve class mass for very low reliabilities; no hypothesis/grid change",
+  "implementation_recorded_at": "2026-11-29T21:08:34.191198+08:00",
+  "diagnostic_added_before_formal_evaluation": "Exact covariance identity of normalized nominal wrong-label mass; descriptive, not an accuracy guarantee"
+}

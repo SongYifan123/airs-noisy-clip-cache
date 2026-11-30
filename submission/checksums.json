@@ -1,0 +1,18 @@
+{
+  "AIRS_paper.pdf": {
+    "bytes": 152778,
+    "sha256": "d17084767d71d546b9489e9a3cb9c8e612f2a742b71cc42c39c6c6070fbc59e0"
+  },
+  "paper_source.zip": {
+    "bytes": 227165,
+    "sha256": "a6f0b7374f497507c18f5dd528acdfe955507670ced8d03d5906001b18393ac0"
+  },
+  "code_release.zip": {
+    "bytes": 782297,
+    "sha256": "cb7a3e4c0dc3e5fe56430c9f9542cf91c17c9922324c337eb5ba112d19b0fdf2"
+  },
+  "all_conditions.csv": {
+    "bytes": 189713,
+    "sha256": "2da6fbce6c3e5a129e0c5563be579208fe679ddc32b1fab0948156376b73213a"
+  }
+}

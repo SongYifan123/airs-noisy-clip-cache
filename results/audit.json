@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "files": [
+    {
+      "path": "results/main_cifar10.jsonl",
+      "rows": 350,
+      "sha256": "d42a7e69c631ab16884c74cec2354455331c3afc7393681a6007218f6568ce70",
+      "support_manifest": "results/manifests/main_cifar10.json"
+    },
+    {
+      "path": "results/main_cifar100.jsonl",
+      "rows": 350,
+      "sha256": "3fbfce0aea94c37e05ea47af8cba2c23e912faafd31031ea8f4bbe893f484010",
+      "support_manifest": "results/manifests/main_cifar100.json"
+    },
+    {
+      "path": "results/main_eurosat.jsonl",
+      "rows": 350,
+      "sha256": "0aa5fea365244effe29696fdaabd20db1ff87256fe7c8d12c799c6d4e9443ef5",
+      "support_manifest": "results/manifests/main_eurosat.json"
+    }
+  ]
+}

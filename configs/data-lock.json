@@ -1,0 +1,44 @@
+{
+  "cifar100-train": {
+    "repo": "uoft-cs/cifar100",
+    "revision": "aadb3af77e9048adbea6b47c21a81e47dd092ae5",
+    "path": "cifar100/train-00000-of-00001.parquet",
+    "sha256": "694865d6b990e234804f01268586c41e88bcbbb75e20858432c05ad4081aca23"
+  },
+  "cifar100-test": {
+    "repo": "uoft-cs/cifar100",
+    "revision": "aadb3af77e9048adbea6b47c21a81e47dd092ae5",
+    "path": "cifar100/test-00000-of-00001.parquet",
+    "sha256": "98776c529bb146a9c791229df74a5cf076be9b43d82dbbd334b6a7788d73dc68"
+  },
+  "eurosat-train": {
+    "repo": "timm/eurosat-rgb",
+    "revision": "b4e28552cd5f3932b6abc37eb20d3e84901ad728",
+    "path": "data/train-00000-of-00001.parquet",
+    "sha256": "ae8a233b3d5ffd2c8197ebe1f6841b3ff10e44c25300af9c34bb6c3bf20b40cb"
+  },
+  "eurosat-validation": {
+    "repo": "timm/eurosat-rgb",
+    "revision": "b4e28552cd5f3932b6abc37eb20d3e84901ad728",
+    "path": "data/validation-00000-of-00001.parquet",
+    "sha256": "bb898a617ffd0b7319f5f7769854d6aaa959488a186cc0a90656ac6a160512a7"
+  },
+  "eurosat-test": {
+    "repo": "timm/eurosat-rgb",
+    "revision": "b4e28552cd5f3932b6abc37eb20d3e84901ad728",
+    "path": "data/test-00000-of-00001.parquet",
+    "sha256": "6e4eb099d29a06026da2272c209afc5d82af287880199dbc4a78fece7c5939d3"
+  },
+  "cifar10-train": {
+    "repo": "uoft-cs/cifar10",
+    "revision": "0b2714987fa478483af9968de7c934580d0bb9a2",
+    "path": "plain_text/train-00000-of-00001.parquet",
+    "sha256": "8428b53a88a11ac374111006708df51469e315a22ac6d66470afd9c78d2ae883"
+  },
+  "cifar10-test": {
+    "repo": "uoft-cs/cifar10",
+    "revision": "0b2714987fa478483af9968de7c934580d0bb9a2",
+    "path": "plain_text/test-00000-of-00001.parquet",
+    "sha256": "841389e6f2d64f28bf17310e430aebac20ec3ba611a3c5e231dc93c645ce84de"
+  }
+}

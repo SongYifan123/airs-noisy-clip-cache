@@ -1,0 +1,11 @@
+{
+  "key": "helber2019eurosat",
+  "bib_entry": "@article{helber2019eurosat,\n title={EuroSAT: A Novel Dataset and Deep Learning Benchmark for Land Use and Land Cover Classification},\n author={Helber, Patrick and Bischke, Benjamin and Dengel, Andreas and Borth, Damian},\n journal={IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing}, year={2019},\n url={https://github.com/phelber/eurosat}\n}",
+  "uses": [
+    {
+      "file": "sections/4_protocol.tex",
+      "line": 3,
+      "context": "section{Experimental Protocol}\n\\paragraph{Datasets and representation.}\nWe use CIFAR-10 and CIFAR-100~\\citep{krizhevsky2009cifar}, each with its original 50,000 training and 10,000 test images, and the RGB version of EuroSAT~\\citep{helber2019eurosat}. For EuroSAT, we pool all 27,000 images and make a stratified 80/20 train/test split with seed 718, yielding 21,600/5,400 images. This is our fixed split, rather than the train/validation/test split packaged by the dataset export. Version-pinned public parquet exports are verified by SHA256. All methods use the same OpenAI CLIP ViT-B/32 checkpoint, normalized 512-dimensional features, and official bicubic-resize and center-crop preprocessing at resolution $224\\times224$."
+    }
+  ]
+}

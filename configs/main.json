@@ -1,0 +1,22 @@
+{
+  "protocol_version": "1.1-review-revised",
+  "backbone": "ViT-B/32",
+  "device": "cpu",
+  "threads": 4,
+  "batch_size": 16,
+  "datasets": ["cifar10", "cifar100", "eurosat"],
+  "seeds": [101, 202, 303, 404, 505],
+  "shots": [4, 16],
+  "val_per_class": 8,
+  "noise_rates": [0.0, 0.2, 0.4, 0.6],
+  "noise_types": ["symmetric", "semantic"],
+  "alphas": [0.0, 0.5, 1.0, 2.0, 4.0, 8.0],
+  "betas": [1.0, 2.0, 4.0, 8.0, 16.0],
+  "reliability_temperature": 0.05,
+  "logit_scale": 100.0,
+  "max_test_per_class": null,
+  "evaluation_source": "official_test",
+  "cache_augmentation": "one deterministic official CLIP center crop; differs from original multi-crop cache",
+  "selection": "clean validation accuracy; tie chooses smaller alpha then smaller beta",
+  "methods": ["zero_shot", "tip_adapter", "global_normalized", "class_normalized", "shuffled_class_normalized"]
+}

@@ -1,0 +1,59 @@
+\section{Cache Weighting and Class Mass}
+\subsection{Frozen-feature adaptation}
+Let $f(x)\in\R^d$ be a unit-normalized image embedding and $t_c\in\R^d$ the normalized embedding of the fixed text prompt for class $c$. A support set contains $N$ images with observed labels $\tilde y_i\in\{1,\ldots,C\}$. These labels may differ from clean labels $y_i$, which are available only to the synthetic corruption generator and post-hoc diagnostics. Adaptation receives $f_i=f(x_i)$ and $\tilde y_i$.
+
+For query $x$, define the zero-shot logits $z_c(x)=100 f(x)^\top t_c$ and retrieval kernel
+\begin{equation}
+ k_i(x)=\exp[-\beta(1-f(x)^\top f_i)].
+\end{equation}
+The weighted Tip-Adapter logits are
+\begin{equation}
+ h_c(x)=z_c(x)+\alpha\sum_{i=1}^N k_i(x)w_i\mathbf{1}[\tilde y_i=c].
+ \label{eq:prediction}
+\end{equation}
+Uniform weights recover the original inference equation~\citep{zhang2022tip}. Only $\alpha$ and $\beta$ are selected on validation data; the representation remains fixed.
+
+\subsection{Reliability and normalization}
+We use a fixed image--text margin
+\begin{align}
+ m_i &= f_i^\top t_{\tilde y_i}-\max_{c\ne\tilde y_i}f_i^\top t_c,\\
+ r_i &= \sigma(m_i/\tau),\qquad \tau=0.05.
+\end{align}
+The reliability $r_i$ measures agreement with the observed label, not correctness. It can be small for a hard but correctly labeled image. Let $S_c=\{i:\tilde y_i=c\}$, $n_c=|S_c|$, $\bar r=N^{-1}\sum_i r_i$, and $\bar r_c=n_c^{-1}\sum_{i\in S_c}r_i$ for nonempty observed classes. We compare
+\begin{equation}
+ w_i^{\rm U}=1,\qquad
+ w_i^{\GN}=\frac{r_i}{\bar r},\qquad
+ w_i^{\CN}=\frac{r_i}{\bar r_{\tilde y_i}}.
+ \label{eq:weights}
+\end{equation}
+An empty observed class contributes no cache entries. We do not repair empty or imbalanced classes using the hidden clean labels. The class-wise rule satisfies $\sum_{i\in S_c}w_i^{\CN}=n_c$, whereas the global rule satisfies only $\sum_i w_i^{\GN}=N$.
+
+The implementation uses a float32 minimum-positive denominator as a numerical safeguard. The ideal expressions assume that this floor is inactive; the fixed positive sigmoid reliabilities in our bounded cosine-margin setting lie above that floor.
+
+Three elementary facts guide the experiment. First, raw weights $r_i$ at strength $\alpha/\bar r$ give the same logits as global weights at strength $\alpha$. Apparent differences under an unmatched finite strength grid can therefore be search-range effects. Second, both weighted rules preserve the ratio $r_i/r_j$ for entries in the same observed class; their distinct intervention is cross-class mass allocation. Third, a singleton observed class has $w_i^{\CN}=1$ regardless of reliability. A nominal one-shot support budget before corruption does not imply singleton observed classes afterward.
+
+\subsection{An identity for erroneous nominal mass}
+Let $e_i=\mathbf{1}[\tilde y_i\ne y_i]$ be the diagnostic corruption indicator, and define for each nonempty observed class
+\begin{equation}
+ p_c=\frac{n_c}{N},\quad R_c=\bar r_c,\quad
+ q_c=\frac{\sum_{i\in S_c}r_i e_i}{\sum_{i\in S_c}r_i}.
+\end{equation}
+Here $q_c$ is the reliability-weighted erroneous fraction within class $c$. The normalized erroneous masses are
+\begin{equation}
+ E_{\GN}=\frac{\sum_c p_cR_cq_c}{\sum_c p_cR_c},\qquad
+ E_{\CN}=\sum_c p_cq_c.
+\end{equation}
+Expanding the weighted covariance gives the identity
+\begin{equation}
+ E_{\CN}-E_{\GN}
+ =-\frac{\cov_p(R_c,q_c)}{\mathbb E_p[R_c]}.
+ \label{eq:identity}
+\end{equation}
+Indeed, $\cov_p(R,q)=\mathbb E_p[Rq]-\mathbb E_p[R]\mathbb E_p[q]$; substituting the two error masses yields Eq.~\ref{eq:identity}. All sums use the observed proportions $p_c$, not a uniform average over class names.
+
+If low-reliability classes also have larger erroneous fractions, the covariance is negative and class normalization restores erroneous nominal mass. If the association is reversed, class normalization reduces that mass. The equation is an accounting identity, not a generalization bound. Query-dependent kernels in Eq.~\ref{eq:prediction}, zero-shot logits, and hyperparameter selection can change how nominal mass relates to classification accuracy. The clean indicators are never used to construct weights or select parameters.
+
+\subsection{Controls and computational cost}
+A shuffled control permutes $w_i^{\CN}$ within each observed class. It preserves the class totals and weight distributions while breaking their assignment to individual images. We also evaluate a zero-shot classifier. A validation search including $\alpha=0$ permits fallback to that classifier; a separate search restricted to positive strengths tests behavior when cache influence is retained.
+
+After feature extraction, constructing margins costs $O(NCd)$ and forming similarities for $Q$ queries costs $O(QNd)$. Dense aggregation of the retrieved values costs $O(QNC)$, with cache storage $O(Nd+NC)$. Similarities are shared across weighting variants. No gradient updates, additional backbone, or paid model API are used.

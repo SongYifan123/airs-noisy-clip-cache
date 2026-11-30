@@ -1,0 +1,90 @@
+{
+  "radford2021clip": [
+    {
+      "file": "sections/1_introduction.tex",
+      "line": 4,
+      "context": "Tip-Adapter~\\citep{zhang2022tip} adapts frozen CLIP~\\citep{radford2021clip} with a key--value cache. Image embeddings serve as keys and support labels as values. Retrieved votes are added to the zero-shot logits without optimizing the backbone. This makes controlled experiments possible on a CPU: the encoder runs once per required image, while cache variants reuse exactly the same representations. Confidence-weighted caches are also established, including the adaptive cache formation in NtUA~\\citep{ali2024ntua}. Our focus is therefore narrower than introducing reliability weighting."
+    },
+    {
+      "file": "sections/2_related_work.tex",
+      "line": 3,
+      "context": "section{Related Work}\n\\paragraph{Frozen vision--language adaptation.}\nCLIP learns aligned visual and textual representations that enable classification by comparing an image to class descriptions~\\citep{radford2021clip}. This representation supplies a classifier before target support labels are available. A small support set can then contribute target-specific visual information while the text classifier retains the pretrained semantic prior. The two information sources need not agree: a support image can be visually similar to a query but carry a label that conflicts with the text representation. This disagreement motivates examining how adaptation combines local support evidence and the pretrained classifier."
+    }
+  ],
+  "zhang2022tip": [
+    {
+      "file": "sections/1_introduction.tex",
+      "line": 4,
+      "context": "Tip-Adapter~\\citep{zhang2022tip} adapts frozen CLIP~\\citep{radford2021clip} with a key--value cache. Image embeddings serve as keys and support labels as values. Retrieved votes are added to the zero-shot logits without optimizing the backbone. This makes controlled experiments possible on a CPU: the encoder runs once per required image, while cache variants reuse exactly the same representations. Confidence-weighted caches are also established, including the adaptive cache formation in NtUA~\\citep{ali2024ntua}. Our focus is therefore narrower than introducing reliability weighting."
+    },
+    {
+      "file": "sections/2_related_work.tex",
+      "line": 5,
+      "context": "Tip-Adapter constructs a nonparametric cache and combines its retrieved label votes with CLIP logits~\\citep{zhang2022tip}. Its training-free form keeps support features fixed, while Tip-Adapter-F further optimizes the cache keys. We retain the training-free inference equation and change the weights of its label votes. This leaves the representation, retrieved affinities, and number of support entries shared across the compared systems. Our deterministic, single-crop cache differs from the augmented cache construction in the original code; the experiment isolates weighting under that common implementation."
+    },
+    {
+      "file": "sections/3_method.tex",
+      "line": 14,
+      "context": "For query $x$, define the zero-shot logits $z_c(x)=100 f(x)^\\top t_c$ and retrieval kernel\n\\begin{equation}\n k_i(x)=\\exp[-\\beta(1-f(x)^\\top f_i)].\n\\end{equation}\nThe weighted Tip-Adapter logits are\n\\begin{equation}\n h_c(x)=z_c(x)+\\alpha\\sum_{i=1}^N k_i(x)w_i\\mathbf{1}[\\tilde y_i=c].\n \\label{eq:prediction}\n\\end{equation}\nUniform weights recover the original inference equation~\\citep{zhang2022tip}. Only $\\alpha$ and $\\beta$ are selected on validation data; the representation remains fixed."
+    }
+  ],
+  "liang2022noisy": [
+    {
+      "file": "sections/1_introduction.tex",
+      "line": 2,
+      "context": "section{Introduction}\nFew-shot adaptation assumes that a small labeled support set can correct a pretrained classifier. A wrong support label challenges this assumption: the corresponding visual feature may remain useful while its label vote points to the wrong class. This problem matters for cache-based adaptation, where an individual support example contributes directly to many query predictions. Learning from mislabeled few-shot support sets is an established problem~\\citep{liang2022noisy}; the question here concerns a particularly inexpensive adaptation mechanism."
+    },
+    {
+      "file": "sections/2_related_work.tex",
+      "line": 8,
+      "context": "\\paragraph{Noisy few-shot supervision.}\nLiang et al.~\\citep{liang2022noisy} study corrupted support labels and introduce both robust feature aggregation and a learned transformer-based mechanism, TraNFS. Aggregation is central because a mislabeled example can distort the class representation used for many queries. Their work establishes that small support sets require explicit treatment of label noise, even when each class has only a few examples. In a frozen CLIP cache, the related intervention is to change an example's contribution to a retrieved label vote. Our study holds the feature geometry fixed so that the effect of this intervention can be compared directly."
+    }
+  ],
+  "wu2023prompt": [
+    {
+      "file": "sections/2_related_work.tex",
+      "line": 10,
+      "context": "Wu et al.~\\citep{wu2023prompt} study why prompt tuning can tolerate noisy labels, including the roles of class-name tokens and pretrained image--text knowledge. Their analysis connects robustness to the structure supplied by language rather than only to the observed support labels. We use that pretrained structure as a fixed reliability signal instead of changing learned prompts. The resulting signal is a prior: disagreement can indicate a wrong label, a hard correct example, or a target class that the pretrained model represents poorly. Class normalization tests a particular response to these possibilities by restoring the observed class's total influence."
+    }
+  ],
+  "karmanov2024tda": [
+    {
+      "file": "sections/2_related_work.tex",
+      "line": 15,
+      "context": "TDA maintains positive and negative caches from a stream of test-time pseudo-labels and adapts without backpropagation~\\citep{karmanov2024tda}. Its evolving cache can use information from target queries as the stream progresses. Our cache is fixed before query evaluation, and query images never become support entries. This separates the class-mass question from dynamic cache selection and pseudo-label updates. Published results for such different adaptation protocols supply context, while the present ranking uses common features, support sets, validation labels, and query sets."
+    }
+  ],
+  "ali2024ntua": [
+    {
+      "file": "sections/1_introduction.tex",
+      "line": 4,
+      "context": "Tip-Adapter~\\citep{zhang2022tip} adapts frozen CLIP~\\citep{radford2021clip} with a key--value cache. Image embeddings serve as keys and support labels as values. Retrieved votes are added to the zero-shot logits without optimizing the backbone. This makes controlled experiments possible on a CPU: the encoder runs once per required image, while cache variants reuse exactly the same representations. Confidence-weighted caches are also established, including the adaptive cache formation in NtUA~\\citep{ali2024ntua}. Our focus is therefore narrower than introducing reliability weighting."
+    },
+    {
+      "file": "sections/2_related_work.tex",
+      "line": 13,
+      "context": "\\paragraph{Confidence-weighted and dynamic caches.}\nNtUA weights pseudo-labeled cache entries by confidence and refines cache weights and values using pretrained knowledge~\\citep{ali2024ntua}. Confidence-weighted caches are therefore established prior art. Its unlabeled-target setting differs from a support set with externally observed labels: a pseudo-label and its confidence are produced together by the model, whereas an observed label can directly disagree with its preferred class. We measure reliability relative to the supplied label through a fixed margin. The global-weighted system is a matched baseline for our normalization question; it is a generic margin-weighted cache, rather than an implementation of all NtUA refinement stages."
+    }
+  ],
+  "krizhevsky2009cifar": [
+    {
+      "file": "sections/4_protocol.tex",
+      "line": 3,
+      "context": "section{Experimental Protocol}\n\\paragraph{Datasets and representation.}\nWe use CIFAR-10 and CIFAR-100~\\citep{krizhevsky2009cifar}, each with its original 50,000 training and 10,000 test images, and the RGB version of EuroSAT~\\citep{helber2019eurosat}. For EuroSAT, we pool all 27,000 images and make a stratified 80/20 train/test split with seed 718, yielding 21,600/5,400 images. This is our fixed split, rather than the train/validation/test split packaged by the dataset export. Version-pinned public parquet exports are verified by SHA256. All methods use the same OpenAI CLIP ViT-B/32 checkpoint, normalized 512-dimensional features, and official bicubic-resize and center-crop preprocessing at resolution $224\\times224$."
+    }
+  ],
+  "helber2019eurosat": [
+    {
+      "file": "sections/4_protocol.tex",
+      "line": 3,
+      "context": "section{Experimental Protocol}\n\\paragraph{Datasets and representation.}\nWe use CIFAR-10 and CIFAR-100~\\citep{krizhevsky2009cifar}, each with its original 50,000 training and 10,000 test images, and the RGB version of EuroSAT~\\citep{helber2019eurosat}. For EuroSAT, we pool all 27,000 images and make a stratified 80/20 train/test split with seed 718, yielding 21,600/5,400 images. This is our fixed split, rather than the train/validation/test split packaged by the dataset export. Version-pinned public parquet exports are verified by SHA256. All methods use the same OpenAI CLIP ViT-B/32 checkpoint, normalized 512-dimensional features, and official bicubic-resize and center-crop preprocessing at resolution $224\\times224$."
+    }
+  ],
+  "aris2026software": [
+    {
+      "file": "sections/6_discussion.tex",
+      "line": 7,
+      "context": "\\paragraph{Code and research process.}\nThe executable implementation includes pinned data/checkpoint hashes, split manifests, immutable per-seed JSONL results, numerical invariants, and scripts that regenerate tables and plots. The project uses ARIS~\\citep{aris2026software} in Codex for proposal refinement, claim-driven experiment planning, execution records, and manuscript review. Proposal feedback was addressed before formal test evaluation. Internal model reviews are same-family provisional checks; they are not external acceptance decisions or course grades. A public project-code address will be added to the course submission after the repository is created under the author's account."
+    }
+  ]
+}

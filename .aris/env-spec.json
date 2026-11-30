@@ -1,0 +1,10 @@
+{
+  "base": "CPython 3.11.9 on macOS x86_64",
+  "provider": "local-cpu",
+  "environment": ".venv",
+  "threads": 4,
+  "paid_services": false,
+  "dependencies": "requirements.txt",
+  "weights": "weights/ViT-B-32.pt",
+  "smoke": ".venv/bin/python scripts/smoke.py"
+}

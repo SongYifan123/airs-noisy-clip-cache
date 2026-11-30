@@ -1,0 +1,19 @@
+\section{Introduction}
+Few-shot adaptation assumes that a small labeled support set can correct a pretrained classifier. A wrong support label challenges this assumption: the corresponding visual feature may remain useful while its label vote points to the wrong class. This problem matters for cache-based adaptation, where an individual support example contributes directly to many query predictions. Learning from mislabeled few-shot support sets is an established problem~\citep{liang2022noisy}; the question here concerns a particularly inexpensive adaptation mechanism.
+
+Tip-Adapter~\citep{zhang2022tip} adapts frozen CLIP~\citep{radford2021clip} with a key--value cache. Image embeddings serve as keys and support labels as values. Retrieved votes are added to the zero-shot logits without optimizing the backbone. This makes controlled experiments possible on a CPU: the encoder runs once per required image, while cache variants reuse exactly the same representations. Confidence-weighted caches are also established, including the adaptive cache formation in NtUA~\citep{ali2024ntua}. Our focus is therefore narrower than introducing reliability weighting.
+
+We study what happens \emph{after} assigning reliability weights. A global normalization preserves total cache mass while allowing low-reliability classes to lose influence. A class-wise normalization restores each observed class's original total weight. Both choices are plausible. The latter may prevent hard classes from being suppressed by an imperfect pretrained model, but it can also restore votes from incorrectly labeled examples. Global normalization and class normalization cannot be interpreted as interchangeable numerical conveniences.
+
+The distinction becomes precise when the cache is analyzed at two levels. Within any observed class, the two weighting rules preserve the same ratios between support examples. Across classes, they assign different nominal mass. We derive a simple identity for the resulting change in erroneous-label mass and evaluate it alongside query accuracy. This identity describes cache construction; it is not a guarantee about predictions after query-dependent retrieval.
+
+Our study separates these effects using a frozen protocol with paired support sets, two synthetic corruption mechanisms, two support budgets, and explicit clean-validation budgets. A raw-confidence normalization that differs only by a scalar is checked algebraically rather than counted as a separate method. A within-class shuffled-weight control tests whether assigning weights to the corresponding examples matters. Finally, we report both validation-selected zero-shot fallback and a separately selected positive-cache-strength diagnostic.
+
+The contributions are threefold. First, we isolate observed-class mass restoration from global scaling in a training-free CLIP cache. Second, we provide an exact nominal-error-mass identity and boundary cases that clarify what class normalization can and cannot repair. Third, we implement a reproducible CPU study with paired seeds, saved data manifests, and complete condition-level results. The empirical conclusions are restricted to the tested datasets and corruption protocols.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/mass_schematic.pdf}
+\caption{An illustrative four-entry cache, not a benchmark result. Two correctly labeled entries in observed class A have reliability 0.9; two wrong entries in class B have reliability 0.1. Global normalization suppresses the latter class, whereas class normalization restores its erroneous nominal mass. Each rule has total mass four.}
+\label{fig:schematic}
+\end{figure}

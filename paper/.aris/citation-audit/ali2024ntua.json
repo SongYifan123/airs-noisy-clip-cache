@@ -1,0 +1,16 @@
+{
+  "key": "ali2024ntua",
+  "bib_entry": "@inproceedings{ali2024ntua,\n title={Noise-Tolerant Few-Shot Unsupervised Adapter for Vision-Language Models},\n author={Ali, Eman and Khan, Muhammad Haris},\n booktitle={British Machine Vision Conference}, year={2024},\n url={https://bmva-archive.org.uk/bmvc/2024/papers/Paper_66/paper.pdf}\n}",
+  "uses": [
+    {
+      "file": "sections/1_introduction.tex",
+      "line": 4,
+      "context": "Tip-Adapter~\\citep{zhang2022tip} adapts frozen CLIP~\\citep{radford2021clip} with a key--value cache. Image embeddings serve as keys and support labels as values. Retrieved votes are added to the zero-shot logits without optimizing the backbone. This makes controlled experiments possible on a CPU: the encoder runs once per required image, while cache variants reuse exactly the same representations. Confidence-weighted caches are also established, including the adaptive cache formation in NtUA~\\citep{ali2024ntua}. Our focus is therefore narrower than introducing reliability weighting."
+    },
+    {
+      "file": "sections/2_related_work.tex",
+      "line": 13,
+      "context": "\\paragraph{Confidence-weighted and dynamic caches.}\nNtUA weights pseudo-labeled cache entries by confidence and refines cache weights and values using pretrained knowledge~\\citep{ali2024ntua}. Confidence-weighted caches are therefore established prior art. Its unlabeled-target setting differs from a support set with externally observed labels: a pseudo-label and its confidence are produced together by the model, whereas an observed label can directly disagree with its preferred class. We measure reliability relative to the supplied label through a fixed margin. The global-weighted system is a matched baseline for our normalization question; it is a generic margin-weighted cache, rather than an implementation of all NtUA refinement stages."
+    }
+  ]
+}

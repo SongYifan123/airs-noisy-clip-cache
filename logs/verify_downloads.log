@@ -1,0 +1,6 @@
+Verified existing ViT-B-32.pt
+Verified existing cifar100-train.parquet
+Verified existing cifar100-test.parquet
+Verified existing eurosat-train.parquet
+Verified existing eurosat-validation.parquet
+Verified existing eurosat-test.parquet

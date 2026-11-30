@@ -1,0 +1,11 @@
+{
+  "key": "krizhevsky2009cifar",
+  "bib_entry": "@techreport{krizhevsky2009cifar,\n title={Learning Multiple Layers of Features from Tiny Images},\n author={Krizhevsky, Alex}, institution={University of Toronto}, year={2009},\n url={https://www.cs.toronto.edu/~kriz/cifar.html}\n}",
+  "uses": [
+    {
+      "file": "sections/4_protocol.tex",
+      "line": 3,
+      "context": "section{Experimental Protocol}\n\\paragraph{Datasets and representation.}\nWe use CIFAR-10 and CIFAR-100~\\citep{krizhevsky2009cifar}, each with its original 50,000 training and 10,000 test images, and the RGB version of EuroSAT~\\citep{helber2019eurosat}. For EuroSAT, we pool all 27,000 images and make a stratified 80/20 train/test split with seed 718, yielding 21,600/5,400 images. This is our fixed split, rather than the train/validation/test split packaged by the dataset export. Version-pinned public parquet exports are verified by SHA256. All methods use the same OpenAI CLIP ViT-B/32 checkpoint, normalized 512-dimensional features, and official bicubic-resize and center-crop preprocessing at resolution $224\\times224$."
+    }
+  ]
+}
