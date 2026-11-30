@@ -1,15 +1,15 @@
 {
   "AIRS_paper.pdf": {
-    "bytes": 152778,
-    "sha256": "d17084767d71d546b9489e9a3cb9c8e612f2a742b71cc42c39c6c6070fbc59e0"
+    "bytes": 172439,
+    "sha256": "119f92ff0775d28faf3be7949fb19a915fa70ae8669529816e1f32f3eae9d935"
   },
   "paper_source.zip": {
-    "bytes": 227165,
-    "sha256": "a6f0b7374f497507c18f5dd528acdfe955507670ced8d03d5906001b18393ac0"
+    "bytes": 245899,
+    "sha256": "b52139a017781b10e316e34e188c52cdc6b130f0629b3ee3ea4d60472ce3d7a6"
   },
   "code_release.zip": {
-    "bytes": 782297,
-    "sha256": "cb7a3e4c0dc3e5fe56430c9f9542cf91c17c9922324c337eb5ba112d19b0fdf2"
+    "bytes": 782604,
+    "sha256": "b940fcf2674ff53ec83ebf2c813f33471e267dd6edabc9d6fa085d5d749510c1"
   },
   "all_conditions.csv": {
     "bytes": 189713,

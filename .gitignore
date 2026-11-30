@@ -14,3 +14,11 @@ paper/*.out
 paper/*.bbl
 paper/*.blg
 paper/*.synctex.gz
+
+# Generated caches and LaTeX build intermediates
+*.pyo
+paper/*.xdv
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.synctex(busy)
+logs/

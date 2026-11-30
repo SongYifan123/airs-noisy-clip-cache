@@ -1,5 +1,9 @@
 # Class-Normalized Reliability Weighting for Noisy Few-Shot CLIP Adaptation
 
+> **课程论文：[在线阅读 PDF](https://github.com/SongYifan123/airs-noisy-clip-cache/blob/main/paper/main.pdf) · [下载论文](https://raw.githubusercontent.com/SongYifan123/airs-noisy-clip-cache/main/paper/main.pdf)**
+>
+> 论文源码与图表位于 [`paper/`](paper/)，复现步骤和实验说明见下文。
+
 An AIRS course research project built with the [ARIS](https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep) Codex workflow. The base cache equation comes from [Tip-Adapter (ECCV 2022)](https://github.com/gaopengcuhk/Tip-Adapter). This project studies whether restoring observed-class cache mass helps confidence-weighted adaptation under mislabeled support data. It does not claim to invent confidence weighting or reproduce the original Tip-Adapter benchmark in full.
 
 ## Environment
@@ -59,4 +63,4 @@ Regenerate outputs after experiments with `scripts/report_results.py` and `scrip
 
 ## Download measured results
 
-The complete source and raw experimental records are in [artifacts/code_and_results.zip](artifacts/code_and_results.zip). Download/clone this repository, then run `.venv/bin/python scripts/unpack_results.py` to restore the results directory before regenerating tables and figures. The archive contains all main, reduced-validation and exploratory records; the latter are labeled separately.
+Raw experimental records are available directly in [`results/`](results/). Download the [code and results archive](submission/code_release.zip) or clone this repository to reproduce the tables and figures. Main, reduced-validation and exploratory records are included; exploratory records are labeled separately.
