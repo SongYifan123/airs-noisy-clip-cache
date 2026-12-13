@@ -1,82 +1,51 @@
-# Class Mass and Label Noise in Training-Free CLIP Adaptation
+# 标签出错时，如何给 CLIP 的少样本示例分配权重？
 
-> **课程论文：[在线阅读 PDF](https://github.com/SongYifan123/airs-noisy-clip-cache/blob/main/paper/main.pdf) · [下载论文](https://raw.githubusercontent.com/SongYifan123/airs-noisy-clip-cache/main/paper/main.pdf)**
->
-> 论文源码与图表位于 [`paper/`](paper/)，复现步骤和实验说明见下文。
+**[在线阅读论文（PDF）](https://github.com/SongYifan123/airs-noisy-clip-cache/blob/main/paper/main.pdf)** · [下载论文](https://github.com/SongYifan123/airs-noisy-clip-cache/raw/refs/heads/main/paper/main.pdf) · [查看完整实验结果（CSV）](results/all_conditions.csv)
 
-An AIRS course research project built with the [ARIS](https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep) Codex workflow. The base cache equation comes from [Tip-Adapter (ECCV 2022)](https://github.com/gaopengcuhk/Tip-Adapter). This project studies whether restoring observed-class cache mass helps confidence-weighted adaptation under mislabeled support data. It does not claim to invent confidence weighting or reproduce the original Tip-Adapter benchmark in full.
+AIRS 课程项目 · *Class Mass and Label Noise in Training-Free CLIP Adaptation*
 
-## Environment
+## 研究问题
 
-Tested on macOS x86_64, Python 3.11.9, CPU only. No paid API is used. Install the exact versions in `requirements.txt`. PyTorch 2.2.2 needs NumPy 1.x in this environment.
+给 CLIP 每类几张带标签的示例图，就可以让它参考相似图片来分类，无需重新训练模型。但如果一张狗的照片被标成了猫，它就可能给“猫”投错一票。
+
+本项目以 [Tip-Adapter](https://github.com/gaopengcuhk/Tip-Adapter) 为基础，根据图片与标签的匹配程度降低可疑示例的权重。这样做也会削弱某些类别的总票数。我们想知道，**把每个类别的总权重恢复到加权前的水平，能否提高分类准确率？**
+
+## 实验发现
+
+在 CIFAR-10 上，每类提供 16 张示例图，分别随机改错 20%、40% 和 60% 的标签。将三个噪声水平的结果在每个随机种子内取平均后，按类别归一化比等权投票平均高 **0.31 个百分点**。5 个随机种子对应的 95% 置信区间为 −0.28 至 +0.89 个百分点，尚不能确认有稳定提升。
+
+对照方法的选择也会影响结论。在 EuroSAT 的相同设置下，按类别归一化比全局归一化高 2.76 个百分点，却比等权投票低 0.12 个百分点。恢复类别总权重有时能缓解过度降权，也可能让错误标签重新获得更多票数。
+
+[论文附录](paper/main.pdf)列出了全部 56 组实验条件，涵盖 CIFAR-10、CIFAR-100 和 EuroSAT，每类 4 或 16 张示例，以及随机错标和按文本相似度错标两种方式。[逐次实验记录](results/)包含所选参数和准确率，汇总表共 1,400 条记录。
+
+## 复现方法
+
+在仓库根目录运行以下命令。实验使用 Python 3.11 和 CPU，依赖版本见 [requirements.txt](requirements.txt)。
 
 ```sh
 uv venv --python 3.11 .venv
 uv pip install --python .venv/bin/python -r requirements.txt
-.venv/bin/python scripts/bootstrap.py --upstream --weights --datasets cifar10 cifar100 eurosat
-```
-
-If the Hugging Face domain is unreachable, add `--mirror https://hf-mirror.com` to the bootstrap invocation. Every dataset file and CLIP checkpoint is verified against a fixed SHA256; dataset revisions are recorded in `configs/data-lock.json`. Third-party source is downloaded separately rather than redistributed here.
-
-## Checks and exploratory run
-
-```sh
 .venv/bin/python scripts/smoke.py
-.venv/bin/python scripts/prepare_features.py --config configs/pilot.json --dataset cifar10
-.venv/bin/python scripts/evaluate.py --config configs/pilot.json --dataset cifar10
 ```
 
-The pilot uses queries held out from the training split. It does not use the official test set. Feature extraction is resumable; subsequent experiments reuse the saved unit-length vectors. Result files are immutable: a second evaluation requires a new `--output` filename.
+### 用现有结果生成图表
 
-## Confirmatory experiments
+仓库已包含原始实验记录，无需下载模型或数据集。以下命令会重新生成论文中的示意图、实验图表和附录。编译 PDF 还需安装 Tectonic。
 
 ```sh
+.venv/bin/python scripts/figure_schematic.py
+.venv/bin/python scripts/report_results.py
+tectonic -X compile paper/main.tex
+```
+
+### 从头运行 CIFAR-10 实验
+
+```sh
+.venv/bin/python scripts/bootstrap.py --upstream --weights --datasets cifar10
 .venv/bin/python scripts/prepare_features.py --config configs/main.json --dataset cifar10
-.venv/bin/python scripts/evaluate.py --config configs/main.json --dataset cifar10
-.venv/bin/python scripts/evaluate.py --config configs/main.json --dataset cifar10 --val-per-class 2 --output results/main_val2_cifar10.jsonl
+.venv/bin/python scripts/evaluate.py --config configs/main.json --dataset cifar10 --output tmp/cifar10.jsonl
 ```
 
-Repeat the first two commands with `--dataset cifar100` and `--dataset eurosat` for the admitted extensions. For EuroSAT, the entire 27,000-image RGB pool is split 80/20 by class with seed 718; this intentionally differs from the published split packaged by the timm dataset export. CIFAR uses its original train/test split.
+将三条命令中的 `cifar10` 换成 `cifar100` 或 `eurosat` 即可运行其他数据集。主实验每类另用 8 张干净样本选择参数。复现 CIFAR-10 的小验证集实验时，在评估命令中增加 `--val-per-class 2`。每次评估请使用新的输出文件名，脚本会拒绝覆盖已有结果。
 
-## Protocol and interpretation
-
-- Five paired support/noise seeds; 4/16 support images per clean class before corruption; 0/20/40/60% support-label noise.
-- Eight clean validation examples per class, plus a primary-dataset two-example analysis. These labels are additional to the noisy support budget.
-- Exact-count symmetric and fixed text-neighbor noise. No post-corruption rebalancing using clean truth.
-- Zero-shot CLIP, uniform Tip-Adapter, global normalization, class normalization and within-class shuffled weights.
-- The full alpha grid allows a return to zero-shot predictions. Separate validation-selected positive-alpha results expose this fallback.
-- Raw and globally normalized reliability are scale-equivalent after alpha rescaling; a numerical invariant verifies this instead of counting them as distinct mechanisms.
-- One deterministic CLIP center crop per cache image. The original Tip-Adapter uses augmented cache construction; absolute accuracies must not be presented as an exact reproduction of its published tables.
-- Main contrast and resource gates were fixed in `refine-logs/EXPERIMENT_PLAN.md` before official-test evaluation.
-
-The primary replication unit is the seed, not correlated noise levels or test images. Negative and mixed findings are retained. Raw classification results live under `results/`; exploratory runs are explicitly labeled. The English paper uses the official CVPR 2026 author kit, pinned to `12909ae437f6dbc7435069cfdb4ca44c18e6a02f`.
-
-## ARIS evidence
-
-ARIS Codex skills are pinned at `0a6382cd10d4507d9b5ae60b6884fbd6a15c8ece`. The project uses method refinement, experiment planning, execution and paper workflows. `docs/ARIS_WORKFLOW.md` records the workflow and initial objections; the revised protocol resolved them before formal evaluation. Internal Codex reviews are same-family provisional reviews and do not represent the course's AI or teaching-assistant grades.
-
-## Acknowledgements
-
-CLIP and Tip-Adapter provide the frozen encoder and baseline formulation; dataset creators provide CIFAR and EuroSAT. Their work must be cited in derived reports. The local ARIS installation, downloaded data, weights and feature caches are excluded from the code release.
-
-Regenerate outputs after experiments with `scripts/report_results.py` and `scripts/audit_experiments.py`. The complete CSV includes 1,050 main-protocol records and 350 reduced-validation records, distinguished by `validation_per_class`.
-
-## Paper format and complete results
-
-The course PDF contains **7 pages of main text, 1 page of references, and 4 clearly marked supplementary pages** in the same file. It uses the official CVPR 2026 style and bibliography files, US Letter paper, the two-column main layout, table captions above tables and figure captions below figures. It is a named course submission; the author and course identifiers are retained.
-
-Appendix A reports all 56 evaluated condition groups (both shot counts, both noise mechanisms and both validation budgets where evaluated), including all five methods. Appendix B reports the separately validation-selected positive-strength diagnostics for all 56 groups. Every cell is a five-seed mean and sample standard deviation. Clean-support conditions are shared by the two noise mechanisms and listed once. Per-seed records and selected parameters remain available in the CSV and JSONL files.
-
-To regenerate just the complete-result supplement from the saved records and compile the paper:
-
-```sh
-python3 scripts/supplement_results.py
-tectonic -X compile paper/main.tex --keep-logs
-python3 scripts/package_submission.py
-```
-
-`scripts/report_results.py` also regenerates the supplement when rebuilding all figures and tables. The format and numerical checks for this revision are documented in [`docs/FORMAT_CHECK.md`](docs/FORMAT_CHECK.md).
-
-## Download measured results
-
-Raw experimental records are available directly in [`results/`](results/). Download the [code and results archive](submission/code_release.zip) or clone this repository to reproduce the tables and figures. Main, reduced-validation and exploratory records are included; exploratory records are labeled separately.
+[核心算法](src/reliable_cache/methods.py) · [实验配置](configs/main.json) · [数据划分](results/splits/) · [论文源码](paper/main.tex)

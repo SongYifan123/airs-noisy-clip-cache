@@ -1,24 +1,33 @@
+# 本地环境、下载数据和运行缓存
 .DS_Store
 .venv/
 __pycache__/
-*.pyc
+*.py[cod]
 data/
 weights/
 features/
 tmp/
-.aris/traces/
+logs/
 third_party/
+
+# 本地工具配置、工作记录和重复的提交包
+.agents/
+.aris/
+.codex/
+AGENTS.md
+refine-logs/
+review-stage/
+submission/
+scripts/package_submission.py
+
+# LaTeX 编译中间文件
 paper/*.aux
 paper/*.log
 paper/*.out
 paper/*.bbl
 paper/*.blg
 paper/*.synctex.gz
-
-# Generated caches and LaTeX build intermediates
-*.pyo
 paper/*.xdv
 paper/*.fls
 paper/*.fdb_latexmk
 paper/*.synctex(busy)
-logs/
