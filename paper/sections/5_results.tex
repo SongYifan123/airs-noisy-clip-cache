@@ -8,9 +8,9 @@
 The primary CIFAR-10 contrast does not establish a reliable advantage for class normalization. Averaging symmetric 20/40/60\% noise within each sixteen-shot seed gives class-minus-uniform differences of $0.34$, $0.00$, $0.93$, $0.55$, and $-0.29$ percentage points (pp). Their mean is $0.31$ pp, sample SD $0.47$ pp, and 95\% Student-$t$ interval $[-0.28,0.89]$ pp. The class-minus-global mean is $0.17$ pp with interval $[-0.36,0.69]$ pp. These intervals summarize five support/validation/noise seeds, conditional on the fixed dataset and query set. An improvement over uniform weighting could reflect reliability weighting; comparison with global weighting isolates class-mass restoration more directly. Neither primary interval excludes zero.
 
 \begin{table*}[!t]
-\centering\small\input{table_contrasts}
 \caption{Class-normalized accuracy minus each reference in pp, sixteen-shot symmetric 20/40/60\% noise. Differences are averaged within each seed before the five-seed mean, sample SD and 95\% $t$ interval. CIFAR-10 is primary; supporting intervals are unadjusted for multiple comparisons.}
 \label{tab:contrasts}
+\centering\small\input{table_contrasts}
 \end{table*}
 \begin{figure*}[!t]
 \centering\includegraphics[width=\textwidth]{figures/accuracy_symmetric.pdf}
@@ -21,11 +21,11 @@ The primary CIFAR-10 contrast does not establish a reliable advantage for class 
 \subsection{Dataset and noise dependence}
 Table~\ref{tab:contrasts} and Figure~\ref{fig:symmetric} distinguish two comparisons. On CIFAR-100, class normalization exceeds uniform weighting by $0.25$ pp and global reliability by $0.78$ pp in the supporting sixteen-shot symmetric contrast. On EuroSAT these differences are $-0.12$ pp and $+2.76$ pp. Improving on global weighting therefore need not improve on the uniform cache. The EuroSAT class-minus-uniform interval, $[-1.65,1.41]$ pp, also reflects substantial seed variation.
 
-Table~\ref{tab:main} reports each symmetric-noise level at sixteen shots. The full condition matrix is supplied with the code. Figure~\ref{fig:semantic} uses fixed nearest-text-class corruption, which can concentrate wrong labels into particular observed classes. It is a synthetic stress test rather than measured human annotation noise.
+Table~\ref{tab:main} reports each symmetric-noise level at sixteen shots. Appendix~\ref{sec:complete_results} reports every evaluated condition, including four-shot semantic corruption and the reduced-validation experiment; per-seed records are supplied with the code. Figure~\ref{fig:semantic} uses fixed nearest-text-class corruption, which can concentrate wrong labels into particular observed classes. It is a synthetic stress test rather than measured human annotation noise.
 \begin{table*}[!t]
-\centering\small\setlength{\tabcolsep}{5pt}\input{table_main}
 \caption{Sixteen-shot accuracy (\%) under symmetric label noise, five-seed mean $\pm$ sample SD. Uniform is the matched Tip-Adapter implementation. Global and Class share the margin reliability. Shuffled permutes class-normalized weights within observed classes.}
 \label{tab:main}
+\centering\small\setlength{\tabcolsep}{5pt}\input{table_main}
 \end{table*}
 \begin{figure*}[!t]
 \centering\includegraphics[width=\textwidth]{figures/accuracy_semantic.pdf}
@@ -38,9 +38,9 @@ Table~\ref{tab:validation} averages the three nonzero symmetric-noise accuracies
 
 With eight validation examples, Class selects zero strength in 5 of 15 seed/noise cases; Global does so in 8 of 15. A separate positive-strength search gives accuracies of $89.33$\%, $89.07$\%, and $88.88$\% for Class, Global and Uniform. Thus the Class/Global mean ordering here is not solely a zero-shot fallback effect. Positive strength is a diagnostic, not a recommendation: it can reduce accuracy under other validation budgets.
 \begin{table*}[!t]
-\centering\footnotesize\setlength{\tabcolsep}{4pt}\input{table_validation}
 \caption{CIFAR-10 sixteen-shot validation-budget diagnostics. Accuracy percentages: average symmetric 20/40/60\% noise within each seed, then report five-seed mean $\pm$ SD. Zero/15 counts full-grid selections of $\alpha=0$. Validation labels are additional to noisy support labels.}
 \label{tab:validation}
+\centering\footnotesize\setlength{\tabcolsep}{4pt}\input{table_validation}
 \end{table*}
 
 \subsection{What nominal mass explains}

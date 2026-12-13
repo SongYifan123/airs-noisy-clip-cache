@@ -156,4 +156,6 @@ for method in METHODS[1:]:
     lines.append(" & ".join(cells)+r" \\")
 lines += [r"\bottomrule",r"\end{tabular}"]
 (ROOT/"paper/table_validation.tex").write_text("\n".join(lines)+"\n")
-print("COMPLETE: 1050 formal rows, 350 reduced-validation rows, generated summaries, CSV, plots and main table")
+from supplement_results import build_supplement
+build_supplement()
+print("COMPLETE: 1050 formal rows, 350 reduced-validation rows, generated summaries, CSV, plots and tables")

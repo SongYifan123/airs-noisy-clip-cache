@@ -1,4 +1,4 @@
-# Class-Normalized Reliability Weighting for Noisy Few-Shot CLIP Adaptation
+# Class Mass and Label Noise in Training-Free CLIP Adaptation
 
 > **课程论文：[在线阅读 PDF](https://github.com/SongYifan123/airs-noisy-clip-cache/blob/main/paper/main.pdf) · [下载论文](https://raw.githubusercontent.com/SongYifan123/airs-noisy-clip-cache/main/paper/main.pdf)**
 >
@@ -60,6 +60,22 @@ ARIS Codex skills are pinned at `0a6382cd10d4507d9b5ae60b6884fbd6a15c8ece`. The 
 CLIP and Tip-Adapter provide the frozen encoder and baseline formulation; dataset creators provide CIFAR and EuroSAT. Their work must be cited in derived reports. The local ARIS installation, downloaded data, weights and feature caches are excluded from the code release.
 
 Regenerate outputs after experiments with `scripts/report_results.py` and `scripts/audit_experiments.py`. The complete CSV includes 1,050 main-protocol records and 350 reduced-validation records, distinguished by `validation_per_class`.
+
+## Paper format and complete results
+
+The course PDF contains **7 pages of main text, 1 page of references, and 4 clearly marked supplementary pages** in the same file. It uses the official CVPR 2026 style and bibliography files, US Letter paper, the two-column main layout, table captions above tables and figure captions below figures. It is a named course submission; the author and course identifiers are retained.
+
+Appendix A reports all 56 evaluated condition groups (both shot counts, both noise mechanisms and both validation budgets where evaluated), including all five methods. Appendix B reports the separately validation-selected positive-strength diagnostics for all 56 groups. Every cell is a five-seed mean and sample standard deviation. Clean-support conditions are shared by the two noise mechanisms and listed once. Per-seed records and selected parameters remain available in the CSV and JSONL files.
+
+To regenerate just the complete-result supplement from the saved records and compile the paper:
+
+```sh
+python3 scripts/supplement_results.py
+tectonic -X compile paper/main.tex --keep-logs
+python3 scripts/package_submission.py
+```
+
+`scripts/report_results.py` also regenerates the supplement when rebuilding all figures and tables. The format and numerical checks for this revision are documented in [`docs/FORMAT_CHECK.md`](docs/FORMAT_CHECK.md).
 
 ## Download measured results
 

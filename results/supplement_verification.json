@@ -1,0 +1,31 @@
+{
+  "status": "PASS",
+  "date": "2026-12-13",
+  "scope": "deterministic numerical and PDF checks; not external peer review",
+  "raw_records_matched_to_csv": 1400,
+  "tables": 8,
+  "table_cells": 504,
+  "displayed_scalars_checked": 1008,
+  "tolerance": 0.00500001,
+  "pdf_pages": 12,
+  "main_pages": 7,
+  "reference_pages": 1,
+  "supplement_pages": 4,
+  "page_size_pt": [
+    612,
+    792
+  ],
+  "fonts_embedded": true,
+  "undefined_references": false,
+  "overfull_boxes": false,
+  "official_style_files_unchanged": true,
+  "sha256": {
+    "results/main_cifar10.jsonl": "d42a7e69c631ab16884c74cec2354455331c3afc7393681a6007218f6568ce70",
+    "results/main_cifar100.jsonl": "3fbfce0aea94c37e05ea47af8cba2c23e912faafd31031ea8f4bbe893f484010",
+    "results/main_eurosat.jsonl": "0aa5fea365244effe29696fdaabd20db1ff87256fe7c8d12c799c6d4e9443ef5",
+    "results/main_val2_cifar10.jsonl": "6127df356bea627fe1a267275cdea0b8bbc40b1bb985cb6e9247c75d9e907ac3",
+    "results/all_conditions.csv": "2da6fbce6c3e5a129e0c5563be579208fe679ddc32b1fab0948156376b73213a",
+    "paper/sections/7_complete_results.tex": "af6be9e39eeeb782fe430244b4c35bc7061ffb83301c8992beed5e2f8f222542",
+    "paper/main.pdf": "c121e0300801fc32d220f51d9ca3a1a79f3a87dbebbf200ce1fcfd18bc696efc"
+  }
+}
